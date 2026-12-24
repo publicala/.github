@@ -15,7 +15,9 @@ permissions:
 jobs:
   gate:
     name: Large PR approval gate
-    runs-on: ubuntu-latest
+    # In a private repository GitHub rounds this job up to whole minutes, and a
+    # minute of ubuntu-slim costs a third of one of ubuntu-latest.
+    runs-on: ubuntu-slim
     timeout-minutes: 10
     steps:
       - name: Evaluate pull request size
